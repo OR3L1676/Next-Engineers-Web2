@@ -30,12 +30,13 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 
-import hero from "../../assets/required/DSC02879.jpg";
-import intro from "../../assets/required/PXL_20230711_134856260.MP.jpg";
-import activity from "../../assets/required/file_0000000084e0820a880f593158c94b0d.png";
-import gallery1 from "../../assets/required/next center Gemini_02_high rez.png";
-import gallery2 from "../../assets/required/R3EH3217.jpg";
-import gallery3 from "../../assets/required/PXL_20230711_134856260.MP.jpg";
+// WebP copies of the originals in assets/required/, resized to their display width.
+import hero from "../../assets/optimized/required/hero.webp"; // DSC02879.jpg
+import intro from "../../assets/optimized/required/intro.webp"; // PXL_20230711_134856260.MP.jpg
+import activity from "../../assets/optimized/required/activity.webp"; // file_0000000084e0820a880f593158c94b0d.png
+import gallery1 from "../../assets/optimized/required/gallery-center.webp"; // next center Gemini_02_high rez.png
+import gallery2 from "../../assets/optimized/required/gallery-kids.webp"; // R3EH3217.jpg
+import gallery3 from "../../assets/optimized/required/intro.webp"; // PXL_20230711_134856260.MP.jpg
 import pattern from "../../assets/couldbegood/03355b_ccff82c916294d3e83a8d81437ae7f3e~mv2.png";
 
 // ============================================================
@@ -543,6 +544,7 @@ const Required = () => {
               >
                 <Image
                   src={images.intro}
+                  loading="lazy"
                   alt="פעילות של מהנדסי הדור הבא"
                   w="100%"
                   h={{ base: "350px", md: "520px" }}
@@ -845,6 +847,7 @@ const Required = () => {
             >
               <Image
                 src={images.activity}
+                loading="lazy"
                 alt="פעילות לילדים"
                 w="100%"
                 h={{ base: "350px", md: "520px" }}
@@ -1194,6 +1197,7 @@ const Required = () => {
               >
                 <Image
                   src={image.src}
+                  loading="lazy"
                   alt={image.alt}
                   w="100%"
                   h="100%"
@@ -1424,6 +1428,7 @@ const Required = () => {
             >
               <Image
                 src={images.activity}
+                loading="lazy"
                 alt="שיעור של מהנדסי הדור הבא"
                 w="100%"
                 h={{ base: "350px", md: "520px" }}

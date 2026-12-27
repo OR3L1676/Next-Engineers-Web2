@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Heading,
   Box,
@@ -7,8 +7,46 @@ import {
   useBreakpointValue,
 } from "@chakra-ui/react";
 import pattern from "../assets/couldbegood/03355b_ccff82c916294d3e83a8d81437ae7f3e~mv2.png";
-import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Tooltip,
+  useMap,
+} from "react-leaflet";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import markerIcon from "leaflet/dist/images/marker-icon.png";
+import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
+import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import locationsImport from "../services/locations";
+
+// Leaflet's default marker looks up its images by a relative URL that breaks under Vite,
+// so point it at the bundled files explicitly.
+const markerIconConfig = L.icon({
+  iconUrl: markerIcon,
+  iconRetinaUrl: markerIcon2x,
+  shadowUrl: markerShadow,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  tooltipAnchor: [12, -28],
+  shadowSize: [41, 41],
+});
+
+// MapContainer only reads center/zoom on mount; this moves the map when the selection changes.
+const MapView = ({
+  center,
+  zoom,
+}: {
+  center: { lat: number; lng: number };
+  zoom: number;
+}) => {
+  const map = useMap();
+  useEffect(() => {
+    map.setView([center.lat, center.lng], zoom);
+  }, [map, center.lat, center.lng, zoom]);
+  return null;
+};
 
 interface Location {
   id: number;
@@ -25,7 +63,7 @@ const Locations = () => {
   const locations: Location[] = locationsImport;
 
   const [selectedLocation, setSelectedLocation] = useState<Location | null>(
-    null
+    null,
   );
   const baseLocation = {
     id: -1,
@@ -34,12 +72,11 @@ const Locations = () => {
   };
   const [center, setCenter] = useState({ lat: 31.5, lng: 34.8516 }); // Default center in Israel
   const [zoom, setZoom] = useState(7);
-  const googleMapApiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
   const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedValue = event.target.value;
     const location = locations.find(
-      (location) => location.locationName === selectedValue
+      (location) => location.locationName === selectedValue,
     );
     if (location) {
       setSelectedLocation(location);
@@ -52,10 +89,10 @@ const Locations = () => {
     }
   };
   const mapContainerStyle = {
-    width: googleMapSize,  // use breakpoint value
-    height: googleMapSize,  // use breakpoint value
+    width: googleMapSize, // use breakpoint value
+    height: googleMapSize, // use breakpoint value
   };
-  
+
   return (
     <Box
       h="100vh"
@@ -89,21 +126,28 @@ const Locations = () => {
           mr={{ md: "80px", base: "0" }}
           mb={{ base: "30px", md: "0" }}
         >
-          <LoadScript googleMapsApiKey={googleMapApiKey}>
-            <GoogleMap
-              mapContainerStyle={mapContainerStyle} // Correct usage
-              center={center}
-              zoom={zoom}
-            >
-              {locations.map((location) => (
-                <Marker
-                  key={location.id}
-                  position={{ lat: location.lat, lng: location.lng }}
-                  title={location.locationName}
-                />
-              ))}
-            </GoogleMap>
-          </LoadScript>
+          <MapContainer
+            center={[center.lat, center.lng]}
+            zoom={zoom}
+            style={mapContainerStyle}
+          >
+            <TileLayer
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            />
+            <MapView center={center} zoom={zoom} />
+            {locations.map((location) => (
+              <Marker
+                key={location.id}
+                position={[location.lat, location.lng]}
+                icon={markerIconConfig}
+              >
+                {location.locationName && (
+                  <Tooltip>{location.locationName}</Tooltip>
+                )}
+              </Marker>
+            ))}
+          </MapContainer>
         </Box>
         <Box flex="1">
           <Heading
@@ -146,7 +190,7 @@ const Locations = () => {
               ))}
             </Select>
           </Box>
-  
+
           {selectedLocation && (
             <Box textAlign="right" css={{ direction: "rtl" }} mt={4}>
               <Text fontSize="30px" mb={5} fontWeight="bold">
@@ -168,6 +212,6 @@ const Locations = () => {
       </Box>
     </Box>
   );
-}
+};
 
-  export default Locations;
+export default Locations;

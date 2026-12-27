@@ -10,7 +10,8 @@ import {
 import React from "react";
 import ContactUsForm from "./ContactUsForm";
 import backgroundImage from "../assets/about-us-src/03355b_ff1bfdca7dd548b788c9c3e216df74c1~mv2.webp";
-import image from "../assets/about-us-src/03355b_7289b0002acc41adbe80677461a5f07c~mv2 (1).webp";
+// Recompressed copy of "about-us-src/03355b_7289b0002acc41adbe80677461a5f07c~mv2 (1).webp" (1.1MB -> 140KB).
+import image from "../assets/optimized/contact-kids.webp";
 
 const ContactUsFooter = () => {
   const isLargeScreen = useBreakpointValue({ base: false, lg: true });
@@ -80,6 +81,9 @@ const ContactUsFooter = () => {
       {isLargeScreen && (
         <Image
           src={image}
+          loading="lazy"
+          htmlWidth="952"
+          htmlHeight="1255"
           alt="מהנדסי הדור הבא ילדים נהנים בחוג"
           flexShrink={1}
           flex="1"

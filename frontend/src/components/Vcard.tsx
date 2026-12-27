@@ -65,6 +65,7 @@ const Vcard = ({
             ) : (
               <Image
                 src={image}
+                loading="lazy"
                 alt="מהנדסי הדור הבא ילדים משחקים נהנים ולומדים בחוגים"
                 objectFit="cover"
                 w={isLargeScreen ? "100%" : "100%"}
@@ -128,6 +129,7 @@ const Vcard = ({
           {bottomImage && (
             <Image
               src={bottomImage}
+              loading="lazy"
               maxW="700px"
               w="100%"
               borderRadius="20px"

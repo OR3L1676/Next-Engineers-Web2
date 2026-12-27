@@ -26,7 +26,7 @@ const MCard = ({ heading, body, image, color }: Props) => {
         boxShadow={"rgba(0, 0, 0, 0.35) 0px 5px 15px;"}
       >
         <CardHeader pb={4} p={0} overflow="hidden" borderRadius="20px 20px 0 0">
-          <Image w="100%" h="400px" src={image} objectFit="cover" />
+          <Image w="100%" h="400px" src={image} loading="lazy" objectFit="cover" />
         </CardHeader>
         <CardBody w="100%" h="250px" p="0 20px 20px 20px" textAlign="center">
           <Heading fontSize="x-large" mb={4}>
