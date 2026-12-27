@@ -1,16 +1,10 @@
-import {
-  Box,
-  AspectRatio,
-  useBreakpointValue,
-  Text,
-  Heading,
-} from "@chakra-ui/react";
-import video from "../assets/couldbegood/HEB_short_final_1_LOEREZ.mp4";
+import { Box, useBreakpointValue, Text, Heading } from "@chakra-ui/react";
 import pattern from "../assets/couldbegood/03355b_ccff82c916294d3e83a8d81437ae7f3e~mv2.png";
 
 const Hero2 = () => {
   const isLargeScreen = useBreakpointValue({ base: false, md: true });
   const backgroundColor = "#3AB9FF";
+  const video = "https://www.youtube.com/embed/55ETetbreME";
 
   return (
     <Box
@@ -29,21 +23,26 @@ const Hero2 = () => {
       backgroundRepeat="repeat"
     >
       <Box
-        maxW={isLargeScreen ? "1000px" : "100%"}
-        minW={isLargeScreen ? "400px" : "100%"}
+        width={isLargeScreen ? "60%" : "100%"}
+        maxW="1000px"
+        flexShrink={0}
         mb={isLargeScreen ? 0 : 4}
         mr={isLargeScreen ? 10 : 0}
         borderRadius={isLargeScreen ? 20 : 0}
         overflow="hidden"
-        boxShadow="rgba(0, 0, 0, 0.15) 0px 15px 25px, rgba(0, 0, 0, 0.05) 0px 5px 10px" // Apply the box shadow here
+        aspectRatio="16 / 9"
+        boxShadow="rgba(0, 0, 0, 0.15) 0px 15px 25px, rgba(0, 0, 0, 0.05) 0px 5px 10px"
       >
-        <video
-          src={video}
+        <iframe
+          src={`${video}?autoplay=1&mute=1&loop=1&playlist=55ETetbreME`}
           title="intro"
-          loop
-          autoPlay
-          muted
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          allow="autoplay; encrypted-media"
+          style={{
+            width: "100%",
+            height: "100%",
+            display: "block",
+            border: 0,
+          }}
         />
       </Box>
       <Box

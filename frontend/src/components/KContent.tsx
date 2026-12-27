@@ -2,21 +2,22 @@ import { Box, Heading, Text, useBreakpointValue } from '@chakra-ui/react';
 import VideoFrame from './VideoFrame';
 import ModelFrame from './ModelFrame';
 import ComicsFrame from './ComicsFrame';
-import footBall1 from "../assets/kidsclub-src/כדורגל 4צ  - 6051-1.jpg"
-import footBall2 from "../assets/kidsclub-src/כדורגל 4צ  - 6051-2.jpg"
-import footBall3 from "../assets/kidsclub-src/כדורגל 4צ  - 6051-3.jpg"
-import footBall4 from "../assets/kidsclub-src/כדורגל 4צ  - 6051-4.jpg"
-import patiphon1 from "../assets/kidsclub-src/פטיפון 4צ - 6050-1.jpg"
-import patiphon2 from "../assets/kidsclub-src/פטיפון 4צ - 6050-2.jpg"
-import patiphon3 from "../assets/kidsclub-src/פטיפון 4צ - 6050-3.jpg"
-import patiphon4 from "../assets/kidsclub-src/פטיפון 4צ - 6050-4.jpg"
-import pirate1 from "../assets/kidsclub-src/הפל את הפיראט -  6020-1 cmyk 80.jpg"
-import pirate2 from "../assets/kidsclub-src/הפל את הפיראט - 6020-2 cmyk 80.jpg"
-import pirate3 from "../assets/kidsclub-src/הפל את הפיראט - 6020-3.jpg"
-import pirate4 from "../assets/kidsclub-src/הפל את הפיראט - cmyk 80  6020-4.jpg"
-import comics2 from "../assets/kidsclub-src/comics1.jpg"
-import comics1 from "../assets/kidsclub-src/comics2.jpg"
-import comics3 from "../assets/kidsclub-src/comics3.jpg"
+// WebP copies (1200px wide) of the originals in assets/kidsclub-src/ (2-3.7MB each -> 35-200KB).
+import footBall1 from "../assets/optimized/kidsclub/football-1.webp"
+import footBall2 from "../assets/optimized/kidsclub/football-2.webp"
+import footBall3 from "../assets/optimized/kidsclub/football-3.webp"
+import footBall4 from "../assets/optimized/kidsclub/football-4.webp"
+import patiphon1 from "../assets/optimized/kidsclub/patiphon-1.webp"
+import patiphon2 from "../assets/optimized/kidsclub/patiphon-2.webp"
+import patiphon3 from "../assets/optimized/kidsclub/patiphon-3.webp"
+import patiphon4 from "../assets/optimized/kidsclub/patiphon-4.webp"
+import pirate1 from "../assets/optimized/kidsclub/pirate-1.webp"
+import pirate2 from "../assets/optimized/kidsclub/pirate-2.webp"
+import pirate3 from "../assets/optimized/kidsclub/pirate-3.webp"
+import pirate4 from "../assets/optimized/kidsclub/pirate-4.webp"
+import comics2 from "../assets/kidsclub-src/comics1.jpg" // already small (130KB)
+import comics1 from "../assets/optimized/kidsclub/comics2.webp"
+import comics3 from "../assets/optimized/kidsclub/comics3.webp"
 interface Props {
   backgroundInput: 'blue' | 'white' | "red" | "green"
   isVideo?: boolean,

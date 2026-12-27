@@ -14,7 +14,8 @@ import {
   Tag,
 } from "@chakra-ui/react";
 import { useState, useEffect } from "react";
-import logo from "../assets/logos/RGB לדיגיטל - לוגו פרוס בעברית-01.png";
+// 440px-wide copy of "logos/RGB לדיגיטל - לוגו פרוס בעברית-01.png" (shown at 220px, so sharp on 2x screens).
+import logo from "../assets/optimized/logo-navbar.webp";
 import { Link as RoutLink } from "react-router-dom";
 import LoginButton from "./Login";
 import KidsClubModal from "./KidsClubModal";
@@ -174,6 +175,17 @@ const Navbar = ({ onConnectedKidClub }: Props) => {
             color="#3AB9FF"
             fontSize={17}
             as={RoutLink}
+            to="Workshops"
+            onClick={handleScrollToTop}
+          >
+            סדנאות
+          </Button>
+          <Button
+            _hover={{ bg: "skyblue", color: "white" }}
+            variant="ghost"
+            color="#3AB9FF"
+            fontSize={17}
+            as={RoutLink}
             to="Plans"
             onClick={handleScrollToTop}
           >
@@ -194,7 +206,7 @@ const Navbar = ({ onConnectedKidClub }: Props) => {
         </HStack>
       </Flex>
 
-      <Collapse in={isOpen} endingHeight="310px" animateOpacity>
+      <Collapse in={isOpen} animateOpacity>
         <Box pb={4} display={{ md: "none" }} textAlign="end">
           <Box ml="auto">
             <List as="nav" spacing={4}>
@@ -226,6 +238,21 @@ const Navbar = ({ onConnectedKidClub }: Props) => {
                   }}
                 >
                   תוכניות
+                </Link>
+              </ListItem>
+              <ListItem>
+                <Link
+                  borderBottom="1px solid grey"
+                  display="block"
+                  _hover={{ textDecoration: "none" }}
+                  as={RoutLink}
+                  to="/Workshops"
+                  onClick={() => {
+                    isOpen ? onClose() : onOpen();
+                    handleScrollToTop();
+                  }}
+                >
+                  סדנאות
                 </Link>
               </ListItem>
               <ListItem>
